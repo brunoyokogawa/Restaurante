@@ -1,0 +1,48 @@
+<meta charset="utf-8">
+<body style="background-color: lightblue;">
+</body>
+<script>
+    let confirma = "";
+    let preco = 0;
+    
+    let pessoas = []
+
+    while (confirma != "n"){
+
+
+        let escolha = prompt("1. Cadastrar aluno e suas notas" + "\n" + "2. Imprimir lista de aluno" + "\n" + "3. Imprimir dados de Aluno específico" + "\n" + "4. Sair do menu" );
+            
+
+            if(escolha === "1"){
+            let continuar = true
+               while (continuar){
+        const nome = prompt("Digite seu nome")
+        const notaM = Number(prompt("Digite a nota de matematica"))
+        const notaL = Number(prompt("Digite a nota de portugues"))
+        const notaC = Number(prompt("Digite a nota de ciencias"))
+
+        pessoas.push({ nome, notaM, notaL, notaC })
+        continuar = confirm("Deseja adicionar outras pessoa?")
+    }
+            }else if(escolha === "2"){
+                for (let i = 0; i < pessoas.length; i++) {
+        alert("Nome " + pessoas[i].nome + "\n" + "Nota de Matematica " + pessoas[i].notaM + "\n" + "Nota de Portugues " + pessoas[i].notaL + "\n" + "Nota de Ciencias " + pessoas[i].notaC + "\n" + "-----------------------")
+    }
+            }else if(escolha === "3"){
+                aluno = Number(prompt("Qual o número do aluno? (1 a " + pessoas.length + ")?"))
+                let indice = aluno - 1;
+
+                if (indice >= 0 && indice < pessoas.length) {
+                    alert("Dados do aluno " + aluno + "\n" + "Nome: " + pessoas[indice].nome + "\n" + "Nota de Matematica: " + pessoas[indice].notaM + "\n" + "Nota de Portugues: " + pessoas[indice].notaL + "\n" + "Nota de CIencias: " + pessoas[indice].notaC + "\n" + "-----------------------<br>")
+                }else {
+                    alert("Aluno nao encontrado")
+                }
+            } else{
+            document.write("Obirgado")
+            confirma = "n";
+        }
+
+            
+            document.write("<br>");   
+    }
+</script>

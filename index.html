@@ -1,0 +1,121 @@
+<meta charset="utf-8">
+
+<body style="background-color: lightblue; text-align:center;">
+
+    <img src="elcielo-restaurant-bogota.jpg">
+
+</body>
+<center>
+<script>
+
+    let confirma = "";
+    let pessoas = []
+
+    while (confirma != "n") {
+
+        let escolha = prompt(
+            "1.Cadastrar o menu\n" +
+            "2.Exibir o menu\n" +
+            "3.Exibir somente pratos quentes\n" +
+            "4.Exibir somente bebidas\n" +
+            "5.Exibir somente lanches\n" +
+            "6.Sair do menu"
+        );
+
+        if (escolha === "1") {
+
+            let continuar = true
+
+            while (continuar) {
+
+                const tipo = Number(prompt(
+                    "Digite o numero\n" +
+                    "1.pratos quentes\n" +
+                    "2.bebidas\n" +
+                    "3.lanches"
+                ))
+
+                const nome = prompt("Digite o nome do prato")
+                const preço = Number(prompt("Digite o preço"))
+
+                pessoas.push({ tipo, nome, preço })
+
+                continuar = confirm("Deseja adicionar outro produto?")
+            }
+
+        } else if (escolha === "2") {
+
+            let texto = ""
+
+            for (let i = 0; i < pessoas.length; i++) {
+
+                texto +=
+                    "Nome: " + pessoas[i].nome +
+                    " | Valor: R$ " + pessoas[i].preço +
+                    "\n"
+            }
+
+            alert(texto)
+
+        } else if (escolha === "3") {
+
+            let texto = ""
+
+            for (let i = 0; i < pessoas.length; i++) {
+
+                if (pessoas[i].tipo == 1) {
+
+                    texto +=
+                        "Prato quente: " + pessoas[i].nome +
+                        " | Valor: R$ " + pessoas[i].preço +
+                        "\n"
+                }
+            }
+
+            alert(texto)
+
+        } else if (escolha === "4") {
+
+            let texto = ""
+
+            for (let i = 0; i < pessoas.length; i++) {
+
+                if (pessoas[i].tipo == 2) {
+
+                    texto +=
+                        "Bebida: " + pessoas[i].nome +
+                        " | Valor: R$ " + pessoas[i].preço +
+                        "\n"
+                }
+            }
+
+            alert(texto)
+
+        } else if (escolha === "5") {
+
+            let texto = ""
+
+            for (let i = 0; i < pessoas.length; i++) {
+
+                if (pessoas[i].tipo == 3) {
+
+                    texto +=
+                        "Lanche: " + pessoas[i].nome +
+                        " | Valor: R$ " + pessoas[i].preço +
+                        "\n"
+                }
+            }
+
+            alert(texto)
+
+        } else {
+            
+            document.write("Obrigado")
+            confirma = "n";
+
+        }
+
+    }
+
+</script>
+</center>
